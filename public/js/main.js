@@ -176,6 +176,20 @@
     });
   }
 
+  // Logo: back to the top without adding "#top" to the address bar (Lee, 1 Dec 2026).
+  // A jump from a menu link (#services and so on) is cleared too, so the address is
+  // back to the plain homepage. Without this script the link still works as a #top jump.
+  const brand = document.querySelector('a.brand[href="#top"]');
+  if (brand) {
+    brand.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (toggle && menu && menu.classList.contains('open')) toggle.click();
+      window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    });
+  }
+
   // Hero dashboard boot: progress fill + bar growth (CSS, keyed off .dash-live)
   // and a stat count-up. Targets are parsed from the markup so the HTML stays
   // the source of truth. Skipped entirely under reduced motion — the pre-boot

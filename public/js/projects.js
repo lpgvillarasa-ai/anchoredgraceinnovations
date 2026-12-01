@@ -56,6 +56,14 @@ window.AGI_PROJECTS = [
     connected: 'The website, guest ticket pages and the staff app share one live ticket list.',
   },
   {
+    // Shown at Lee's request (1 Dec 2026). bitalyze.tech checked: its zone is on our Cloudflare
+    // account and served by our "bitalyze" Worker. Features checked in the bitalyze repo.
+    name: 'Bitalyze', group: 'live', kind: 'Website',
+    line: 'A download site for a calorie tracker built around Filipino food, made for visitors from Instagram and Facebook.',
+    tags: ['Mobile app', 'Fitness', 'Philippines'], url: 'https://bitalyze.tech', img: 'media/work/bitalyze.jpg', show: true,
+    features: ['One download link: iPhones go to the App Store, Android phones to Google Play', 'On a computer, both store badges and a QR code to scan', 'A plan builder: pick a goal and see daily calorie and macro targets', 'Download count the team updates from a Google Sheet, no developer needed', 'A slim download bar on phones once the main button scrolls away'],
+  },
+  {
     // Client name withheld until they agree to be shown (Lee, 31 Oct 2026): general name, blurred preview, no link.
     name: 'Multi-branch gym website', group: 'live', kind: 'Website',
     line: 'A bold site for a 24/7 gym with several branches: locations, membership plans and free-trial sign-ups.',
@@ -161,7 +169,6 @@ window.AGI_PROJECTS = [
   // ---------- Built, not public yet ----------
   // Before showing one: add its url, and only after confirming that address is
   // really our build (on our Cloudflare account or linked from Lee's portfolio).
-  { name: 'Bitalyze', group: 'live', kind: 'Website', line: 'App download site.', tags: ['App'], show: false },
   { name: 'Custom Canvas Ph', group: 'live', kind: 'Online shop', line: 'Made-to-order canvases with instant pricing.', tags: ['E-commerce'], show: false },
   { name: 'Rochar Artisan Gelato', group: 'live', kind: 'Website', line: 'A minimalist gelato brand site.', tags: ['Food & drink'], show: false },
   { name: 'KinderWellness', group: 'live', kind: 'Website', line: 'An airway-first dental practice site in Brooklyn.', tags: ['Healthcare', 'USA'], show: false },
