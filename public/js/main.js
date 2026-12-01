@@ -22,24 +22,26 @@
   // now starts after the page is shown): re-animating visible text makes it blink out.
   const heroTitle = document.querySelector('.hero-title');
   if (heroTitle && !REDUCED && !heroTitle.classList.contains('instant')) {
-    const parts = heroTitle.textContent.split(/(\s+)/);
+    // Each piece keeps its styling class (the muted second phrase), so words split
+    // inside a <span class="t-muted"> stay muted.
+    const pieces = [...heroTitle.childNodes].map((n) => ({ text: n.textContent || '', cls: n.nodeType === 1 ? n.className : '' }));
     heroTitle.textContent = '';
     let wordIndex = 0;
-    parts.forEach((part) => {
+    pieces.forEach(({ text, cls }) => text.split(/(\s+)/).forEach((part) => {
       if (!part) return;
       if (/^\s+$/.test(part)) {
         heroTitle.appendChild(document.createTextNode(part));
         return;
       }
       const mask = document.createElement('span');
-      mask.className = 'w';
+      mask.className = cls ? 'w ' + cls : 'w';
       const inner = document.createElement('span');
       inner.className = 'wi';
       inner.style.setProperty('--wi', String(wordIndex++));
       inner.textContent = part;
       mask.appendChild(inner);
       heroTitle.appendChild(mask);
-    });
+    }));
     heroTitle.removeAttribute('data-reveal');
     heroTitle.style.removeProperty('--d');
   }
@@ -135,6 +137,19 @@
     onScrollFrame();
   }
 
+  // Phones: the floating "Get an estimate" button steps aside while the hero or the
+  // contact section is on screen; both have their own estimate buttons, and on a
+  // small screen the floating one would sit on top of them (styles/legacy.css).
+  if (hasIO) {
+    const tuckers = [document.querySelector('.hero'), document.getElementById('contact')].filter(Boolean);
+    const showing = new Set();
+    const tuck = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) showing.add(e.target); else showing.delete(e.target); });
+      document.body.classList.toggle('est-tucked', showing.size > 0);
+    }, { threshold: 0.2 });
+    tuckers.forEach((t) => tuck.observe(t));
+  }
+
   // Email links: the address is put together here, not written in the page, so
   // the simple robots that collect addresses for spam mostly miss it.
   document.querySelectorAll('[data-email]').forEach((link) => {
@@ -158,6 +173,20 @@
     toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
     menu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setMenu(false));
+    });
+  }
+
+  // Logo: back to the top without adding "#top" to the address bar (Lee, 1 Dec 2026).
+  // A jump from a menu link (#services and so on) is cleared too, so the address is
+  // back to the plain homepage. Without this script the link still works as a #top jump.
+  const brand = document.querySelector('a.brand[href="#top"]');
+  if (brand) {
+    brand.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (toggle && menu && menu.classList.contains('open')) toggle.click();
+      window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
     });
   }
 
